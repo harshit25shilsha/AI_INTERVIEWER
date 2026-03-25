@@ -1,0 +1,12 @@
+.env
+myenv
+recordings
+__pycache__/
+*.pyc
+.vscode/
+abc.py
+parsing_test.py
+models/
+conn_test.py
+test_db.py
+test_ws_ratelimit.py
