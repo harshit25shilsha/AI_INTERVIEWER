@@ -1102,6 +1102,60 @@ function showAbandonConfirmation(interruptedSessionId, bannerEl) {
 }
 
 
+// STOP INTERVIEW CONFIRMATION
+
+function showStopConfirmation() {
+    document.getElementById("stop-confirm")?.remove();
+
+    const popup = document.createElement("div");
+    popup.id = "stop-confirm";
+    popup.style.cssText = `
+        position:fixed;top:0;left:0;right:0;bottom:0;z-index:10001;
+        background:rgba(0,0,0,0.65);
+        display:flex;align-items:center;justify-content:center;`;
+
+    popup.innerHTML = `
+        <div style="
+            background:white;border-radius:14px;padding:32px 28px;
+            max-width:420px;width:90%;text-align:center;
+            box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+            <div style="font-size:48px;margin-bottom:16px;">❓</div>
+            <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:10px;">
+                Submit Interview?
+            </div>
+            <div style="font-size:13px;color:#666;line-height:1.6;margin-bottom:24px;">
+                Do you want to submit your interview at this stage?<br/>
+                <strong>Your answers will be evaluated and you'll receive feedback.</strong>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button id="stop-cancel-btn" style="
+                    background:#f3f4f6;color:#374151;border:none;
+                    padding:12px 24px;border-radius:8px;
+                    font-weight:600;font-size:14px;cursor:pointer;">
+                    ← Cancel
+                </button>
+                <button id="stop-confirm-btn" style="
+                    background:#4CAF50;color:white;border:none;
+                    padding:12px 24px;border-radius:8px;
+                    font-weight:700;font-size:14px;cursor:pointer;">
+                    OK, Submit
+                </button>
+            </div>
+        </div>`;
+
+    document.body.appendChild(popup);
+
+    document.getElementById("stop-cancel-btn").addEventListener("click", () => {
+        popup.remove();
+    });
+
+    document.getElementById("stop-confirm-btn").addEventListener("click", async () => {
+        popup.remove();
+        await autoSubmitInterview("user_stopped");
+    });
+}
+
+
 // SUBMIT INTERRUPTED SESSION
 
 async function submitInterruptedSession(interruptedSessionId) {
@@ -2023,9 +2077,7 @@ startBtn.addEventListener("click", async (e) => {
 
 stopBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    interviewEnded = true;
-    clearSessionFromStorage();
-    stopInterview(true);
+    showStopConfirmation();
 });
 
 submitBtn.addEventListener("click", (e) => {
